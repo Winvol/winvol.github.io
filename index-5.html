@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Dujardin – Futur ingénieur en informatique</title>
+<meta name="description" content="CV de Victor Dujardin, élève de terminale (spécialités NSI et Mathématiques), futur ingénieur en informatique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F4F8; --ink:#13203A; --muted:#51607A; --blue:#2D5BE3; --grid:#D3DBE7; --card:#FFFFFF; --line:#C3CDDB;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Instrument Sans","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0F1626; --ink:#E8EDF7; --muted:#9AA8C2; --blue:#7C9CFF; --grid:#1D2840; --card:#151E33; --line:#2A3858}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); color:var(--ink); line-height:1.6; font-size:1.05rem;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.25rem}
+
+/* Hero */
+.hero{position:relative;padding:5rem 0 3.5rem;overflow:hidden}
+.hero svg{position:absolute;right:-40px;top:20px;width:min(640px,100%);height:auto;opacity:.9;pointer-events:none}
+.hero svg path{stroke:var(--blue);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hero svg path{animation:none;stroke-dashoffset:0}}
+.hero .wrap{position:relative}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(3rem,10vw,5.6rem);line-height:.95;letter-spacing:-.03em}
+.role{font-family:var(--head);font-weight:500;font-size:clamp(1.15rem,3vw,1.5rem);margin-top:1.2rem;max-width:30ch}
+.lead{color:var(--muted);margin-top:1rem;max-width:52ch}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.75rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--blue)}
+.btn.primary{background:var(--blue);color:var(--paper)}
+.btn.ghost{color:var(--blue);background:var(--paper)}
+
+/* Sections */
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:1.4rem;padding-top:.8rem;padding-bottom:.8rem;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--blue)}
+section{padding:3rem 0 .5rem}
+h2{font-family:var(--head);font-weight:700;font-size:1.9rem;letter-spacing:-.02em;margin-bottom:1.2rem}
+.entry{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;padding:1.1rem 1.3rem;margin-bottom:1rem}
+.entry h3{font-family:var(--head);font-size:1.2rem;font-weight:700}
+.meta{color:var(--muted);font-size:.95rem;margin:.1rem 0 .5rem}
+.entry p,.entry li{max-width:68ch}
+.entry ul{padding-left:1.1rem;margin-top:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-weight:500;font-size:.98rem}
+.two{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+@media (max-width:640px){.two{grid-template-columns:1fr}.hero{padding-top:3.5rem}}
+.two .entry{margin-bottom:0}
+footer{margin-top:3.5rem;padding:2.5rem 0 3rem;border-top:1px solid var(--line);background:var(--paper)}
+footer p{color:var(--muted)}
+.contact a{font-family:var(--head);font-weight:700;font-size:1.4rem;display:block;margin:.3rem 0}
+
+/* Animations */
+.chip-link{background:var(--card);border:2px solid var(--blue);border-radius:999px;padding:.35rem .9rem;font-weight:600;font-size:.98rem;text-decoration:none;color:var(--blue)}
+.chip-link:hover{background:var(--blue);color:var(--paper)}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;z-index:10}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.hero h1,.hero .role,.hero .lead,.hero .cta{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .role{animation-delay:.15s}
+.hero .lead{animation-delay:.3s}
+.hero .cta{animation-delay:.45s}
+.btn{transition:translate .2s,background .2s,color .2s,box-shadow .2s}
+.btn:hover{translate:0 -3px;box-shadow:0 6px 0 -2px var(--line)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--blue);color:var(--paper)}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+nav a.active{color:var(--blue)}
+.entry,.chips span,.chip-link{transition:translate .25s,box-shadow .25s,background .25s,color .25s}
+.entry:hover{translate:4px 0;box-shadow:-6px 6px 0 var(--line)}
+.chips span:hover{translate:0 -2px;border-color:var(--blue)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),translate .25s,box-shadow .25s,background .25s,color .25s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg viewBox="0 0 640 220" aria-hidden="true"><path d="M0 110 C 53 10, 107 10, 160 110 S 267 210, 320 110 S 427 10, 480 110 S 587 210, 640 110"/></svg>
+  <div class="wrap">
+    <h1>Victor<br>Dujardin</h1>
+    <p class="role">Futur ingénieur en informatique</p>
+    <p class="lead">En terminale spécialités NSI et Mathématiques, j’aime comprendre comment les systèmes fonctionnent, et comment les protéger.</p>
+    <div class="cta">
+      <a class="btn primary" href="#contact">Me contacter</a>
+      <a class="btn ghost" href="https://github.com/Winvol" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#formation">Formation</a>
+    <a href="#experience">Expérience</a>
+    <a href="#cyber">Cybersécurité</a>
+    <a href="#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="formation">
+    <h2>Formation : Collège et Lycée Notre Dame De La Providence Orchies</h2>
+    <div class="entry">
+      <h3>Diplôme national du brevet, mention très bien</h3>
+    </div>
+    <div class="entry">
+      <h3>Seconde générale</h3>
+      <p class="meta">Année scolaire 2024-2025</p>
+      <ul>
+        <li>Options : Anglais européen</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <h3>Première générale : spécialités NSI Mathématiques et Physique</h3>
+      <p class="meta">Année scolaire 2025-2026</p>
+    </div>
+    <div class="entry">
+      <h3>Terminale générale : spécialités NSI et Mathématiques</h3>
+      <p class="meta">Année scolaire 2026-2027</p>
+      <ul>
+        <li>Options : Mathématiques expertes, Anglais européen, Prépa ingénieur</li>
+        <li>Objectif : intégrer une école d’ingénieur après le bac</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Expérience</h2>
+    <div class="entry">
+      <h3>Job d’été chez Aconstruct</h3>
+      <p class="meta">Été 2025</p>
+      <p>Première expérience en entreprise</p>
+    </div>
+  </section>
+
+  <section id="cyber">
+    <h2>Cybersécurité</h2>
+    <div class="entry">
+      <h3>Concours de cybersécurité</h3>
+      <p class="meta">Dans le cadre de la spécialité NSI en Terminale</p>
+      <p>Participation à un concours où il faut résoudre des défis de sécurité informatique. (CTF)</p>
+    </div>
+  </section>
+
+  <section id="competences">
+    <h2>Compétences et certifications</h2>
+    <div class="two">
+      <div class="entry">
+        <h3>Certifications</h3>
+        <div class="chips" style="margin-top:.6rem"><span>Pix : 327 Pix </span></div>
+      </div>
+      <div class="entry">
+        <h3>Langues</h3>
+        <div class="chips" style="margin-top:.6rem"><span>Français</span><span>Anglais (section européenne)</span></div>
+      </div>
+    </div>
+    <div class="entry" style="margin-top:1rem">
+      <h3>Informatique et sciences</h3>
+      <div class="chips" style="margin-top:.6rem">
+        <span>Programmation</span><span>Mathématiques expertes</span><span>Cybersécurité</span>
+      </div>
+      <p class="meta" style="margin-top:.7rem">Python, HTML, CSS</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap contact">
+    <h2>Contact</h2>
+    <a href="mailto:victor@dujardin.pro">victor@dujardin.pro</a>
+    <a href="https://github.com/Winvol" rel="noopener">github.com/Winvol</a>
+    <p style="margin-top:1.5rem">© Victor Dujardin</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Barre de progression + léger décalage de la courbe au scroll
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.body.prepend(bar);
+  var curve = document.querySelector(".hero svg");
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+    if (curve && !reduce && scrollY < innerHeight) {
+      curve.style.transform = "translateY(" + scrollY * 0.15 + "px)";
+    }
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (reduce || !("IntersectionObserver" in window)) return;
+
+  // Apparition des blocs au scroll
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay = Math.min(i, 6) * 80 + "ms";
+      el.classList.add("in");
+      setTimeout(function () { el.style.transitionDelay = ""; }, 1200);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll("section h2, .entry, .chips span, .chip-link").forEach(function (el) {
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+
+  // Lien actif dans le menu
+  var links = document.querySelectorAll("nav a");
+  var so = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+      });
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("section[id], footer[id]").forEach(function (s) { so.observe(s); });
+})();
+</script>
+</body>
+</html>
