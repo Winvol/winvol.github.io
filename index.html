@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Victor Dujardin – Futur ingénieur en informatique</title>
 <meta name="description" content="CV de Victor Dujardin, élève de terminale (spécialités NSI et Mathématiques), futur ingénieur en informatique.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232D5BE3'/%3E%3Cpath d='M6 34 C 16 8, 26 8, 32 34 S 48 60, 58 34' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -62,7 +63,14 @@ h2{font-family:var(--head);font-weight:700;font-size:1.9rem;letter-spacing:-.02e
 .two .entry{margin-bottom:0}
 footer{margin-top:3.5rem;padding:2.5rem 0 3rem;border-top:1px solid var(--line);background:var(--paper)}
 footer p{color:var(--muted)}
-.contact a{font-family:var(--head);font-weight:700;font-size:1.4rem;display:block;margin:.3rem 0}
+.contact .intro{color:var(--muted);max-width:46ch}
+.contact-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+button.btn{font:inherit;font-weight:600;cursor:pointer;color:var(--blue);background:var(--paper)}
+button.btn:hover{background:var(--blue);color:var(--paper)}
+.mail-text{margin-top:1rem;font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--ink)!important;overflow-wrap:anywhere}
+nav .nav-cta{margin-left:auto;color:var(--blue);font-weight:600}
+section,footer{scroll-margin-top:3.2rem}
+footer{min-height:60vh}
 
 /* Animations */
 .chip-link{background:var(--card);border:2px solid var(--blue);border-radius:999px;padding:.35rem .9rem;font-weight:600;font-size:.98rem;text-decoration:none;color:var(--blue)}
@@ -95,6 +103,16 @@ nav a.active{color:var(--blue)}
 </head>
 <body>
 
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#formation">Formation</a>
+    <a href="#experience">Expérience</a>
+    <a href="#cyber">Cybersécurité</a>
+    <a href="#competences">Compétences</a>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</nav>
+
 <header class="hero">
   <svg viewBox="0 0 640 220" aria-hidden="true"><path d="M0 110 C 53 10, 107 10, 160 110 S 267 210, 320 110 S 427 10, 480 110 S 587 210, 640 110"/></svg>
   <div class="wrap">
@@ -108,15 +126,6 @@ nav a.active{color:var(--blue)}
   </div>
 </header>
 
-<nav aria-label="Sections">
-  <div class="wrap">
-    <a href="#formation">Formation</a>
-    <a href="#experience">Expérience</a>
-    <a href="#cyber">Cybersécurité</a>
-    <a href="#competences">Compétences</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
 
 <main class="wrap">
 
@@ -190,9 +199,14 @@ nav a.active{color:var(--blue)}
 <footer id="contact">
   <div class="wrap contact">
     <h2>Contact</h2>
-    <a href="mailto:victor@dujardin.pro">victor@dujardin.pro</a>
-    <a href="https://github.com/Winvol" rel="noopener">github.com/Winvol</a>
-    <p style="margin-top:1.5rem">© Victor Dujardin</p>
+    <p class="intro">Une question, un stage, un projet ? Écris-moi par e-mail ou retrouve mes projets sur GitHub.</p>
+    <div class="contact-row">
+      <a class="btn primary" href="mailto:victor@dujardin.pro">Envoyer un e-mail</a>
+      <button class="btn ghost" type="button" id="copy-mail" data-mail="victor@dujardin.pro">Copier l’adresse</button>
+      <a class="btn ghost" href="https://github.com/Winvol" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="mail-text">victor@dujardin.pro</p>
+    <p style="margin-top:2rem">© Victor Dujardin</p>
   </div>
 </footer>
 <script>
@@ -214,6 +228,58 @@ nav a.active{color:var(--blue)}
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Bouton « Copier l'adresse »
+  var copyBtn = document.getElementById("copy-mail");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var mail = copyBtn.getAttribute("data-mail");
+      function done() {
+        copyBtn.textContent = "Copié ✓";
+        setTimeout(function () { copyBtn.textContent = "Copier l’adresse"; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(done, function () { window.prompt("Copie l’adresse :", mail); });
+      } else {
+        window.prompt("Copie l’adresse :", mail);
+      }
+    });
+  }
+
+  // Menu : lien actif + défilement sans « #section » dans l'adresse
+  var navLinks = document.querySelectorAll("nav a");
+  var targets = Array.prototype.map.call(navLinks, function (a) {
+    return document.querySelector(a.getAttribute("href"));
+  });
+  var lockUntil = 0;
+  function setActive(id) {
+    navLinks.forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+    });
+  }
+  function updateActive() {
+    if (Date.now() < lockUntil) return;
+    var probe = innerHeight * 0.35, current = "";
+    targets.forEach(function (t) {
+      if (t && t.getBoundingClientRect().top <= probe) current = t.id;
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = "contact";
+    setActive(current);
+  }
+  addEventListener("scroll", updateActive, { passive: true });
+  updateActive();
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var t = document.querySelector(a.getAttribute("href"));
+      if (!t) return;
+      e.preventDefault();
+      lockUntil = Date.now() + 900;
+      setActive(t.id);
+      t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", location.pathname + location.search);
+      setTimeout(updateActive, 950);
+    });
+  });
+
   if (reduce || !("IntersectionObserver" in window)) return;
 
   // Apparition des blocs au scroll
@@ -233,17 +299,6 @@ nav a.active{color:var(--blue)}
     io.observe(el);
   });
 
-  // Lien actif dans le menu
-  var links = document.querySelectorAll("nav a");
-  var so = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) {
-        a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
-      });
-    });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  document.querySelectorAll("section[id], footer[id]").forEach(function (s) { so.observe(s); });
 })();
 </script>
 </body>
